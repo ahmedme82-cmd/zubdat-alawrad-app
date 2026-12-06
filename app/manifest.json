@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "زبدة الأوراد وعمدة الإسعاد",
   "short_name": "زبدة الأوراد",
   "description": "قارئ كتاب زبدة الأوراد وعمدة الإسعاد",
@@ -6,8 +7,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f2a24",
-  "theme_color": "#0f2a24",
+  "background_color": "#0c241e",
+  "theme_color": "#0c241e",
   "dir": "rtl",
   "lang": "ar",
   "icons": [
