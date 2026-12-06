@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zubda-awrad-v1';
+const CACHE_NAME = 'zubda-awrad-v2';
 const CORE_ASSETS = [
   './',
   'index.html',
@@ -185,15 +185,26 @@ self.addEventListener('activate', function(event){
 });
 
 self.addEventListener('fetch', function(event){
+  /* Only handle GET requests; let everything else hit the network normally */
+  if(event.request.method !== 'GET') return;
+
   event.respondWith(
     caches.match(event.request).then(function(cached){
       if(cached) return cached;
       return fetch(event.request).then(function(resp){
-        return caches.open(CACHE_NAME).then(function(cache){
-          try { cache.put(event.request, resp.clone()); } catch(e){}
-          return resp;
-        });
-      }).catch(function(){ return cached; });
+        /* only cache successful same-origin responses */
+        if(resp && resp.ok && new URL(event.request.url).origin === self.location.origin){
+          var clone = resp.clone();
+          caches.open(CACHE_NAME).then(function(cache){ cache.put(event.request, clone); });
+        }
+        return resp;
+      }).catch(function(){
+        /* offline fallback: serve the app shell for navigations */
+        if(event.request.mode === 'navigate'){
+          return caches.match('./index.html');
+        }
+        return Response.error();
+      });
     })
   );
 });
